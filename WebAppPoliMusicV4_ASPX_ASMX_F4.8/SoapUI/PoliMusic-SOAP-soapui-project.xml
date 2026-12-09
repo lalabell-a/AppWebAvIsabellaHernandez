@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="c7f6b1db-aaf5-4e42-a66d-2ac7cce98b6e" name="PoliMusic V4 - Isabella Hernandez" resourceRoot="" soapui-version="5.7.2" activeEnvironment="Default">
+<con:settings/>
+<con:interface xsi:type="con:WsdlInterface" id="96063270-a076-4da9-a995-cc4aec19f14e" wsaVersion="NONE" name="WebServiceSongSoap" type="wsdl" bindingName="{http://tempuri.org/}WebServiceSongSoap" soapVersion="1_1" anonymous="optional" definition="http://localhost:8095/WebServiceSong.asmx?WSDL">
+<con:settings/>
+<con:definitionCache type="TEXT" rootPart="http://localhost:8095/WebServiceSong.asmx?WSDL"><con:part><con:url>http://localhost:8095/WebServiceSong.asmx?WSDL</con:url><con:content><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">PoliMusic V4 · CRUD de canciones SOAP + XML</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ReadDataSet">
+        <s:complexType />
+      </s:element>
+      <s:element name="ReadDataSetResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReadDataSetResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Read">
+        <s:complexType />
+      </s:element>
+      <s:element name="ReadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReadResult" type="tns:ArrayOfSong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSong">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Song" nillable="true" type="tns:Song" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Song">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Path" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Plays" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="Create">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="path" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CreateResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Update">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idSong" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="path" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Delete">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idSong" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ReadDataSetSoapIn">
+    <wsdl:part name="parameters" element="tns:ReadDataSet" />
+  </wsdl:message>
+  <wsdl:message name="ReadDataSetSoapOut">
+    <wsdl:part name="parameters" element="tns:ReadDataSetResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReadSoapIn">
+    <wsdl:part name="parameters" element="tns:Read" />
+  </wsdl:message>
+  <wsdl:message name="ReadSoapOut">
+    <wsdl:part name="parameters" element="tns:ReadResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateSoapIn">
+    <wsdl:part name="parameters" element="tns:Create" />
+  </wsdl:message>
+  <wsdl:message name="CreateSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:Update" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSoapIn">
+    <wsdl:part name="parameters" element="tns:Delete" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WebServiceSongSoap">
+    <wsdl:operation name="ReadDataSet">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Lista las canciones como DataSet con esquema XML.</wsdl:documentation>
+      <wsdl:input message="tns:ReadDataSetSoapIn" />
+      <wsdl:output message="tns:ReadDataSetSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Read">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Lista las canciones como entidades Song; admite PLAYS nulo.</wsdl:documentation>
+      <wsdl:input message="tns:ReadSoapIn" />
+      <wsdl:output message="tns:ReadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Create">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crea una canción y devuelve el número de filas insertadas.</wsdl:documentation>
+      <wsdl:input message="tns:CreateSoapIn" />
+      <wsdl:output message="tns:CreateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Update">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Actualiza una canción; devuelve 1 si existe o 0 si no existe.</wsdl:documentation>
+      <wsdl:input message="tns:UpdateSoapIn" />
+      <wsdl:output message="tns:UpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Elimina una canción; devuelve el número de filas eliminadas.</wsdl:documentation>
+      <wsdl:input message="tns:DeleteSoapIn" />
+      <wsdl:output message="tns:DeleteSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WebServiceSongSoap" type="tns:WebServiceSongSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ReadDataSet">
+      <soap:operation soapAction="http://tempuri.org/ReadDataSet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Read">
+      <soap:operation soapAction="http://tempuri.org/Read" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Create">
+      <soap:operation soapAction="http://tempuri.org/Create" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update">
+      <soap:operation soapAction="http://tempuri.org/Update" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete">
+      <soap:operation soapAction="http://tempuri.org/Delete" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WebServiceSongSoap12" type="tns:WebServiceSongSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ReadDataSet">
+      <soap12:operation soapAction="http://tempuri.org/ReadDataSet" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Read">
+      <soap12:operation soapAction="http://tempuri.org/Read" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Create">
+      <soap12:operation soapAction="http://tempuri.org/Create" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update">
+      <soap12:operation soapAction="http://tempuri.org/Update" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete">
+      <soap12:operation soapAction="http://tempuri.org/Delete" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WebServiceSong">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">PoliMusic V4 · CRUD de canciones SOAP + XML</wsdl:documentation>
+    <wsdl:port name="WebServiceSongSoap" binding="tns:WebServiceSongSoap">
+      <soap:address location="http://localhost:8095/WebServiceSong.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WebServiceSongSoap12" binding="tns:WebServiceSongSoap12">
+      <soap12:address location="http://localhost:8095/WebServiceSong.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache>
+<con:endpoints><con:endpoint>http://localhost:8095/WebServiceSong.asmx</con:endpoint></con:endpoints>
+<con:operation isOneWay="false" action="http://tempuri.org/Read" name="Read" bindingOperationName="Read" type="Request-Response" outputName="ReadSoapOut" inputName="ReadSoapIn"><con:settings/><con:call id="4a5050bb-f630-408d-86bc-ef4173288311" name="Solicitud Read"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8095/WebServiceSong.asmx</con:endpoint><con:request><![CDATA[<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Read xmlns="http://tempuri.org/"></Read></soap:Body></soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/><con:operation>Read</con:operation></con:call></con:operation>
+<con:operation isOneWay="false" action="http://tempuri.org/ReadDataSet" name="ReadDataSet" bindingOperationName="ReadDataSet" type="Request-Response" outputName="ReadDataSetSoapOut" inputName="ReadDataSetSoapIn"><con:settings/><con:call id="e1e78aaa-067e-4e5b-bd9e-33f45a8cb44e" name="Solicitud ReadDataSet"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8095/WebServiceSong.asmx</con:endpoint><con:request><![CDATA[<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><ReadDataSet xmlns="http://tempuri.org/"></ReadDataSet></soap:Body></soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/><con:operation>ReadDataSet</con:operation></con:call></con:operation>
+<con:operation isOneWay="false" action="http://tempuri.org/Create" name="Create" bindingOperationName="Create" type="Request-Response" outputName="CreateSoapOut" inputName="CreateSoapIn"><con:settings/><con:call id="8f237cd2-f85a-4703-a2d7-9683400ae2f9" name="Solicitud Create"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8095/WebServiceSong.asmx</con:endpoint><con:request><![CDATA[<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Create xmlns="http://tempuri.org/"><name>Prueba SoapUI</name><path>~/SongFiles/bensound-adventure.mp3</path></Create></soap:Body></soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/><con:operation>Create</con:operation></con:call></con:operation>
+<con:operation isOneWay="false" action="http://tempuri.org/Update" name="Update" bindingOperationName="Update" type="Request-Response" outputName="UpdateSoapOut" inputName="UpdateSoapIn"><con:settings/><con:call id="23df9b97-1665-4e50-afa9-6e555670d9e7" name="Solicitud Update"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8095/WebServiceSong.asmx</con:endpoint><con:request><![CDATA[<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Update xmlns="http://tempuri.org/"><idSong>REEMPLAZAR_ID</idSong><name>Prueba actualizada</name><path>~/SongFiles/bensound-adventure.mp3</path></Update></soap:Body></soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/><con:operation>Update</con:operation></con:call></con:operation>
+<con:operation isOneWay="false" action="http://tempuri.org/Delete" name="Delete" bindingOperationName="Delete" type="Request-Response" outputName="DeleteSoapOut" inputName="DeleteSoapIn"><con:settings/><con:call id="fbe71ec4-3ca0-4645-95ed-4030e935170a" name="Solicitud Delete"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8095/WebServiceSong.asmx</con:endpoint><con:request><![CDATA[<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Delete xmlns="http://tempuri.org/"><idSong>REEMPLAZAR_ID</idSong></Delete></soap:Body></soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/><con:operation>Delete</con:operation></con:call></con:operation>
+</con:interface><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/></con:soapui-project>

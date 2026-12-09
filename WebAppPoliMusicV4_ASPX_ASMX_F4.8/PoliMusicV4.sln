@@ -1,0 +1,22 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebServicePoliMusicV4", "WebServicePoliMusicV4\WebServicePoliMusicV4.csproj", "{A1026E66-BA3B-4318-8748-335D695BD061}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAppPoliMusicV4", "WebAppPoliMusicV4\WebAppPoliMusicV4.csproj", "{E5BF9402-81BA-4BD2-B4BB-B57EE00318D5}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+ Debug|Any CPU = Debug|Any CPU
+ Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+ {A1026E66-BA3B-4318-8748-335D695BD061}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+ {A1026E66-BA3B-4318-8748-335D695BD061}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+ {A1026E66-BA3B-4318-8748-335D695BD061}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+ {A1026E66-BA3B-4318-8748-335D695BD061}.Release|Any CPU.Build.0 = Release|AnyCPU
+ {E5BF9402-81BA-4BD2-B4BB-B57EE00318D5}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+ {E5BF9402-81BA-4BD2-B4BB-B57EE00318D5}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+ {E5BF9402-81BA-4BD2-B4BB-B57EE00318D5}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+ {E5BF9402-81BA-4BD2-B4BB-B57EE00318D5}.Release|Any CPU.Build.0 = Release|AnyCPU
+ EndGlobalSection
+EndGlobal
