@@ -4,12 +4,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebServicePoliMusicV4", "We
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAppPoliMusicV4", "WebAppPoliMusicV4\WebAppPoliMusicV4.csproj", "{E5BF9402-81BA-4BD2-B4BB-B57EE00318D5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApiPoliMusicRestXMLV4", "WebApiPoliMusicRestXMLV4\WebApiPoliMusicRestXMLV4.csproj", "{B794EA40-08EE-4CC2-93E7-B77D1F3A5016}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
  Debug|Any CPU = Debug|Any CPU
  Release|Any CPU = Release|Any CPU
  EndGlobalSection
  GlobalSection(ProjectConfigurationPlatforms) = postSolution
+ {B794EA40-08EE-4CC2-93E7-B77D1F3A5016}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+ {B794EA40-08EE-4CC2-93E7-B77D1F3A5016}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+ {B794EA40-08EE-4CC2-93E7-B77D1F3A5016}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+ {B794EA40-08EE-4CC2-93E7-B77D1F3A5016}.Release|Any CPU.Build.0 = Release|AnyCPU
  {A1026E66-BA3B-4318-8748-335D695BD061}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
  {A1026E66-BA3B-4318-8748-335D695BD061}.Debug|Any CPU.Build.0 = Debug|AnyCPU
  {A1026E66-BA3B-4318-8748-335D695BD061}.Release|Any CPU.ActiveCfg = Release|AnyCPU

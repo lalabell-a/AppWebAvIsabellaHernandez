@@ -1,7 +1,11 @@
-<%@ Page Title="Song" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Song.aspx.cs" Inherits="WebAppPoliMusicV4.Song" %>
+<%@ Page Title="Song" Async="true" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Song.aspx.cs" Inherits="WebAppPoliMusicV4.Song" %>
 <asp:Content ID="contentSong" ContentPlaceHolderID="MainContent" runat="server">
 <section class="library-hero"><div><span class="eyebrow">TU BIBLIOTECA, CONECTADA</span><h1>Encuentra tu ritmo.<br/><em>Hazlo tuyo.</em></h1><p>Elige una canción y dale play.<br/>Tu música llega a través de SOAP + XML.</p><a class="hero-button" href="#songs">Explorar canciones ↓</a></div><div class="hero-vinyl" aria-hidden="true"><div>♪<small>POLIMUSIC</small></div></div><span class="hero-number">VOL. 05</span></section>
 <section id="songs" class="songs-section"><div class="section-title"><div><span class="eyebrow muted">DATOS OBTENIDOS DEL WEBSERVICE</span><h2>Tu biblioteca <span class="count"><asp:Literal ID="litCount" runat="server"/></span></h2></div><asp:Button ID="btnRefresh" runat="server" Text="Actualizar biblioteca" CssClass="search-button" OnClick="Refresh_Click"/></div>
+<h3>Datos obtenidos de llamada a servicio REST + XML</h3>
+<asp:Label ID="lblRestStatus" runat="server" CssClass="soap-status" role="status"/>
+<div class="grid-wrap rest-grid"><asp:GridView ID="gridViewSongRestXml" runat="server" AutoGenerateColumns="False" DataKeyNames="Id" CssClass="song-grid" GridLines="None" EmptyDataText="Sin canciones REST." UseAccessibleHeader="true"><Columns><asp:BoundField DataField="Id" HeaderText="#"/><asp:BoundField DataField="Name" HeaderText="CANCIÓN"/><asp:BoundField DataField="Path" HeaderText="RUTA"/><asp:BoundField DataField="Plays" HeaderText="REPRODUCCIONES" NullDisplayText="—"/></Columns></asp:GridView></div>
+<h3>Datos obtenidos de llamada a servicio SOAP + XML</h3>
 <asp:Label ID="lblStatus" runat="server" CssClass="soap-status" role="status"/>
 <div class="grid-wrap"><asp:GridView ID="gridViewSong1" runat="server" AutoGenerateColumns="False" DataKeyNames="ID_SONG" CssClass="song-grid" GridLines="None" EmptyDataText="Aún no hay canciones." UseAccessibleHeader="true"><Columns>
 <asp:BoundField DataField="ID_SONG" HeaderText="#"/><asp:TemplateField HeaderText="CANCIÓN"><ItemTemplate><div class="track"><span class="track-cover">♫</span><div><strong><%#: Eval("SONG_NAME") %></strong><small>Biblioteca PoliMusic · MP3</small></div></div></ItemTemplate></asp:TemplateField>
